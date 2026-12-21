@@ -17,7 +17,10 @@ public class BlockSpawner : MonoBehaviour
             mCurrentHeightIncrease += HeightIncrease;
             
             GameObject go = Instantiate(BlockPrefab, spawnPosition, Quaternion.identity);
-            yield return new WaitForSeconds(0.5f);
+            Block block = go.GetComponent<Block>();
+
+            while (!block.HasStopped)
+                yield return null;
         }
     }
 }
