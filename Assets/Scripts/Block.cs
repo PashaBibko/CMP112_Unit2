@@ -26,7 +26,7 @@ public class Block : MonoBehaviour
     {
         if (!HasStopped)
         {
-            mLerp += Time.deltaTime / 5.0f;
+            mLerp += Time.deltaTime * mSpawner.CurrentSpeed;
             mLerp %= 2f;
 
             UpdatePosition();
@@ -53,6 +53,11 @@ public class Block : MonoBehaviour
 
     private void OnCollisionEnter(Collision coll)
     {
+        if (mIsPartOfTower)
+        {
+            return;
+        }
+
         if (coll.gameObject.TryGetComponent(out Block other))
         {
             if (other.mIsPartOfTower)
@@ -64,6 +69,7 @@ public class Block : MonoBehaviour
 
         else if (coll.gameObject.name == "TowerBase")
         {
+            mSpawner.mTowerBlocks.Add(this);
             mIsPartOfTower = true;
         }
     }

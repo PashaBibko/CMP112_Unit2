@@ -23,16 +23,16 @@ public class BlockSpawner : MonoBehaviour
             while (!block.HasStopped)
                 yield return null;
 
-            yield return new WaitForSeconds(0.25f);
+            yield return new WaitForSeconds(0.4f);
         }
     }
+
+    public float CurrentSpeed => Mathf.Clamp01((mTowerBlocks.Count / 100f + 1f) / 5.0f);
 
     private void Update()
     {
         mCurrentHightestBlockHeight = 0f;
         foreach (Block block in mTowerBlocks)
             mCurrentHightestBlockHeight = Mathf.Max(mCurrentHightestBlockHeight, block.transform.position.y);
-        
-        Debug.Log(mCurrentHightestBlockHeight);
     }
 }
