@@ -266,6 +266,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a165b313ffac47cfa572468bdf8ba45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockSpawner
+  BlockMaterials:
+  - {fileID: 2100000, guid: 50452f79b163840368545457be353fee, type: 2}
+  - {fileID: 2100000, guid: a47be709a6a7f4c8699385f9abf4c301, type: 2}
+  - {fileID: 2100000, guid: f62f6660f691a4a0a9e2b8fe3844d9e2, type: 2}
+  - {fileID: 2100000, guid: 9e6c9061badf940d3b8da6a8396ba364, type: 2}
   BlockPrefab: {fileID: 427093440665091218, guid: 09640806eb3e44ec0a997e27cfac93be, type: 3}
   InitialSpawn: {x: 0, y: 1, z: 0}
   ScoreText: {fileID: 806677818}
@@ -489,7 +494,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 64314e55ba0114b47a1e3bc33fb71a96, type: 2}
+  - {fileID: 2100000, guid: 7a01e85005b9648c58d3cf1ca10718a6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -625,13 +630,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 410087039}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &410087042
 MonoBehaviour:
   m_ObjectHideFlags: 0

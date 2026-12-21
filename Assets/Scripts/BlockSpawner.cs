@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class BlockSpawner : MonoBehaviour
 {
+    [SerializeField] private Material[] BlockMaterials;
     [SerializeField] public GameObject BlockPrefab;
     [SerializeField] public Vector3 InitialSpawn;
     [SerializeField] public Text ScoreText;
@@ -21,6 +22,9 @@ public class BlockSpawner : MonoBehaviour
             GameObject go = Instantiate(BlockPrefab, spawnPosition, Quaternion.identity);
             Block block = go.GetComponent<Block>();
             block.mSpawner = this;
+            
+            MeshRenderer mr = go.GetComponent<MeshRenderer>();
+            mr.sharedMaterial = BlockMaterials[Random.Range(0, BlockMaterials.Length)];
 
             while (!block.HasStopped)
                 yield return null;
