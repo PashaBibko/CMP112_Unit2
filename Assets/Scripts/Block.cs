@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Block : MonoBehaviour
@@ -14,16 +15,35 @@ public class Block : MonoBehaviour
     
     public bool HasStopped { get; private set; } = false;
 
-    private void Awake()
+    private bool mHasFullySpawned = false;
+
+    private IEnumerator Start()
     {
         mHeight = transform.position.y;
-        Body.Sleep();
+        Body.useGravity = false;
         
-        UpdatePosition();
+        transform.localScale = Vector3.zero;
+        float scale = 0f;
+
+        while (!Mathf.Approximately(scale, 1.0f))
+        {
+            // Sometimes the block does not go the correct position initially
+            // So we set it every frame just to make sure
+            UpdatePosition();
+            
+            scale = Mathf.Clamp01(scale + Time.deltaTime * 2.5f);
+            transform.localScale = new Vector3(scale * 5f, scale, scale * 5f);
+            yield return null;
+        }
+        
+        mHasFullySpawned = true;
     }
 
     private void Update()
     {
+        if (!mHasFullySpawned)
+            return;
+        
         if (!HasStopped)
         {
             mLerp += Time.deltaTime * mSpawner.CurrentSpeed;
@@ -34,7 +54,7 @@ public class Block : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 HasStopped = true;
-                Body.WakeUp();
+                Body.useGravity = true;
             }
         }
     }
