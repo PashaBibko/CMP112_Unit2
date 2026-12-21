@@ -6,8 +6,8 @@ public class BlockSpawner : MonoBehaviour
 {
     [SerializeField] public GameObject BlockPrefab;
     [SerializeField] public Vector3 InitialSpawn;
-    
-    private float mCurrentHightestBlockHeight;
+
+    public float CurrentHightestBlockHeight { get; private set; }
 
     internal readonly List<Block> mTowerBlocks = new();
     
@@ -15,7 +15,7 @@ public class BlockSpawner : MonoBehaviour
     {
         while (true)
         {
-            Vector3 spawnPosition = InitialSpawn + Vector3.up * (mCurrentHightestBlockHeight + 5f);
+            Vector3 spawnPosition = InitialSpawn + Vector3.up * (CurrentHightestBlockHeight + 5f);
             GameObject go = Instantiate(BlockPrefab, spawnPosition, Quaternion.identity);
             Block block = go.GetComponent<Block>();
             block.mSpawner = this;
@@ -31,8 +31,8 @@ public class BlockSpawner : MonoBehaviour
 
     private void Update()
     {
-        mCurrentHightestBlockHeight = 0f;
+        CurrentHightestBlockHeight = 0f;
         foreach (Block block in mTowerBlocks)
-            mCurrentHightestBlockHeight = Mathf.Max(mCurrentHightestBlockHeight, block.transform.position.y);
+            CurrentHightestBlockHeight = Mathf.Max(CurrentHightestBlockHeight, block.transform.position.y);
     }
 }
