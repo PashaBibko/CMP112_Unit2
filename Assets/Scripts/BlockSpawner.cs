@@ -20,6 +20,8 @@ public class BlockSpawner : MonoBehaviour
         {
             Vector3 spawnPosition = InitialSpawn + Vector3.up * (CurrentHightestBlockHeight + 2.5f);
             GameObject go = Instantiate(BlockPrefab, spawnPosition, Quaternion.identity);
+            go.transform.SetParent(transform, true);
+            
             Block block = go.GetComponent<Block>();
             block.mSpawner = this;
             
