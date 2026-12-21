@@ -1,43 +1,51 @@
+using System;
 using UnityEngine;
 
 public class Block : MonoBehaviour
 {
-    private float mLerp;
-
+    [SerializeField] private Rigidbody Body;
     [SerializeField] private Vector3 StartPosition;
     [SerializeField] private Vector3 EndPosition;
 
-    private Vector3 mStoppedPosition;
     private float mHeight;
+    private float mLerp;
     
     public bool HasStopped { get; private set; } = false;
 
-    private void Start()
+    private void Awake()
     {
         mHeight = transform.position.y;
+        Body.Sleep();
+        
+        UpdatePosition();
     }
 
     private void Update()
     {
         if (!HasStopped)
         {
-            mLerp += Time.deltaTime;
-            mLerp %= 1f;
+            mLerp += Time.deltaTime / 5.0f;
+            mLerp %= 2f;
 
-            Vector3 pos = Vector3.Lerp(StartPosition, EndPosition, mLerp);
-            pos.y = mHeight;
-
-            transform.position = pos;
+            UpdatePosition();
 
             if (Input.GetKeyDown(KeyCode.Space))
             {
-                mStoppedPosition = transform.position;
                 HasStopped = true;
+                Body.WakeUp();
             }
         }
-        else
+    }
+
+    private void UpdatePosition()
+    {
+        Vector3 currentStart = mLerp <= 1f ? StartPosition : EndPosition;
+        Vector3 currentEnd = mLerp <= 1f ? EndPosition : StartPosition;
+        transform.position = new Vector3
         {
-            transform.position = mStoppedPosition;
-        }
+            x = Mathf.SmoothStep(currentStart.x, currentEnd.x, mLerp % 1f),
+            y = mHeight,
+            z = Mathf.SmoothStep(currentStart.z, currentEnd.z, mLerp % 1f)
+        };
     }
 }
