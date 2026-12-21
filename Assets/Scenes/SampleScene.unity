@@ -272,8 +272,9 @@ MonoBehaviour:
   - {fileID: 2100000, guid: f62f6660f691a4a0a9e2b8fe3844d9e2, type: 2}
   - {fileID: 2100000, guid: 9e6c9061badf940d3b8da6a8396ba364, type: 2}
   BlockPrefab: {fileID: 427093440665091218, guid: 09640806eb3e44ec0a997e27cfac93be, type: 3}
-  InitialSpawn: {x: 0, y: 1, z: 0}
+  InitialHeight: 1
   ScoreText: {fileID: 806677818}
+  SpawnDistance: 9
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0

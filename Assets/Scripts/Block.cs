@@ -4,11 +4,11 @@ using UnityEngine;
 public class Block : MonoBehaviour
 {
     [SerializeField] private Rigidbody Body;
-    [SerializeField] private Vector3 StartPosition;
-    [SerializeField] private Vector3 EndPosition;
+    
+    public Vector3 StartPosition { get; set; }
+    public Vector3 EndPosition { get; set; }
 
     private bool mIsPartOfTower;
-    private float mHeight;
     private float mLerp;
 
     internal BlockSpawner mSpawner;
@@ -19,7 +19,6 @@ public class Block : MonoBehaviour
 
     private IEnumerator Start()
     {
-        mHeight = transform.position.y;
         Body.useGravity = false;
         
         transform.localScale = Vector3.zero;
@@ -30,6 +29,10 @@ public class Block : MonoBehaviour
             // Sometimes the block does not go the correct position initially
             // So we set it every frame just to make sure
             UpdatePosition();
+            
+            // They can also spawn spinning for some reason so we forcefully stop that
+            transform.rotation = Quaternion.identity;
+            Body.angularVelocity = Vector3.zero;
             
             scale = Mathf.Clamp01(scale + Time.deltaTime * 2.5f);
             transform.localScale = new Vector3(scale * 5f, scale, scale * 5f);
@@ -66,14 +69,14 @@ public class Block : MonoBehaviour
         transform.position = new Vector3
         {
             x = Mathf.SmoothStep(currentStart.x, currentEnd.x, mLerp % 1f),
-            y = mHeight,
+            y = Mathf.SmoothStep(currentStart.y, currentEnd.y, mLerp % 1f),
             z = Mathf.SmoothStep(currentStart.z, currentEnd.z, mLerp % 1f)
         };
     }
 
     private void OnCollisionEnter(Collision coll)
     {
-        if (mIsPartOfTower)
+        if (mIsPartOfTower || !mHasFullySpawned || !HasStopped)
         {
             return;
         }
@@ -84,6 +87,7 @@ public class Block : MonoBehaviour
             {
                 mSpawner.mTowerBlocks.Add(this);
                 mIsPartOfTower = true;
+                Debug.Log("Added");
             }
         }
 
@@ -91,6 +95,7 @@ public class Block : MonoBehaviour
         {
             mSpawner.mTowerBlocks.Add(this);
             mIsPartOfTower = true;
+            Debug.Log("Added via base");
         }
     }
 }

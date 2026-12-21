@@ -1,30 +1,57 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 public class BlockSpawner : MonoBehaviour
 {
     [SerializeField] private Material[] BlockMaterials;
     [SerializeField] public GameObject BlockPrefab;
-    [SerializeField] public Vector3 InitialSpawn;
+    [SerializeField] public float InitialHeight;
     [SerializeField] public Text ScoreText;
+    [SerializeField] public float SpawnDistance;
 
     public float CurrentHightestBlockHeight { get; private set; }
 
     internal readonly List<Block> mTowerBlocks = new();
-    
+
     private IEnumerator Start()
     {
         while (true)
         {
-            Vector3 spawnPosition = InitialSpawn + Vector3.up * (CurrentHightestBlockHeight + 2.5f);
-            GameObject go = Instantiate(BlockPrefab, spawnPosition, Quaternion.identity);
-            go.transform.SetParent(transform, true);
-            
+            GameObject go = Instantiate(BlockPrefab, transform);
             Block block = go.GetComponent<Block>();
             block.mSpawner = this;
-            
+
+            float height = CurrentHightestBlockHeight + InitialHeight + 5.0f;
+            switch (Random.Range(0, 4))
+            {
+                case 0:
+                    block.StartPosition = new Vector3(-SpawnDistance, height, 0f);
+                    block.EndPosition = new Vector3(SpawnDistance, height, 0f);
+                    break;
+                
+                case 1:
+                    block.StartPosition = new Vector3(SpawnDistance, height, 0f);
+                    block.EndPosition = new Vector3(-SpawnDistance, height, 0f);
+                    break;
+                
+                case 2:
+                    block.StartPosition = new Vector3(0f, height, -SpawnDistance);
+                    block.EndPosition = new Vector3(0f, height, SpawnDistance);
+                    break;
+                
+                case 3:
+                    block.StartPosition = new Vector3(0f, height, SpawnDistance);
+                    block.EndPosition = new Vector3(0f, height, -SpawnDistance);
+                    break;
+                
+                default:
+                    throw new Exception("Unknown spawn type");
+            }
+
             MeshRenderer mr = go.GetComponent<MeshRenderer>();
             mr.sharedMaterial = BlockMaterials[Random.Range(0, BlockMaterials.Length)];
 
