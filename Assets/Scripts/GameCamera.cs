@@ -10,7 +10,7 @@ public class GameCamera : MonoBehaviour
 
     private Vector3 GetCurrentTargetPosition()
     {
-        Vector3 targetPosition = BasePosition + Vector3.up * Spawner.CurrentHightestBlockHeight;
+        Vector3 targetPosition = BasePosition + Vector3.up * (Spawner.CurrentHightestBlockHeight + 5f);
         targetPosition.y = Mathf.Max(MinHeight, targetPosition.y);
         return targetPosition;
     }
