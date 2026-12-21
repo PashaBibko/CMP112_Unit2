@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BlockSpawner : MonoBehaviour
 {
     [SerializeField] public GameObject BlockPrefab;
     [SerializeField] public Vector3 InitialSpawn;
+    [SerializeField] public Text ScoreText;
 
     public float CurrentHightestBlockHeight { get; private set; }
 
@@ -31,6 +33,8 @@ public class BlockSpawner : MonoBehaviour
 
     private void Update()
     {
+        ScoreText.text = mTowerBlocks.Count.ToString();
+        
         CurrentHightestBlockHeight = 0f;
         foreach (Block block in mTowerBlocks)
             CurrentHightestBlockHeight = Mathf.Max(CurrentHightestBlockHeight, block.transform.position.y);

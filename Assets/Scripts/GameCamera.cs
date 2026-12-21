@@ -7,18 +7,22 @@ public class GameCamera : MonoBehaviour
     [SerializeField] private float MinHeight;
 
     private Vector3 mCameraVelocity;
-    
-    private void Awake() => transform.position = BasePosition;
 
-    private void Update()
+    private Vector3 GetCurrentTargetPosition()
     {
         Vector3 targetPosition = BasePosition + Vector3.up * Spawner.CurrentHightestBlockHeight;
         targetPosition.y = Mathf.Max(MinHeight, targetPosition.y);
-        
+        return targetPosition;
+    }
+
+    private void Awake() => transform.position = GetCurrentTargetPosition();
+
+    private void Update()
+    {
         transform.position = Vector3.SmoothDamp
         (
             transform.position,
-            targetPosition,
+            GetCurrentTargetPosition(),
             ref mCameraVelocity,
             0.5f
         );
