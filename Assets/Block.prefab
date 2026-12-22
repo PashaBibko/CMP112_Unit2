@@ -49,8 +49,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.Block
   Body: {fileID: 4999005329114004520}
-  StartPosition: {x: -9, y: 0, z: 0}
-  EndPosition: {x: 9, y: 0, z: 0}
 --- !u!54 &4999005329114004520
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -97,7 +95,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 0.9, z: 1}
+  m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &5387648152071835604
 MeshRenderer:
