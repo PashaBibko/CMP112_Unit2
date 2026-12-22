@@ -125,6 +125,41 @@ else if (coll.gameObject.name == "TowerBase")
 
 #### Screen-wide edge detection effect
 
+The main part of the art style in the game is the outlined edges on all objects, which I implemented to
+make the game stand out more when compared to basic Unity projects. One way I could've implemented it was
+by having each object use a custom material that drew the outline to the screen. However, I wanted to go
+for a slightly different look, so I instead used a full screen renderer pass as a renderer feature.
+
+It works by treating the rendered scene as a 2D image and allows a shader to read from it and output a new
+texture. Now there are lots of way to detect edges when working with textures often using the depth buffer
+or the surface normals of the rendered objects. However, these are often quite complex to implement, so I
+decided to stick to a relatively simple approach of detecting edges as a large change in color. This
+approach mainly works in my game because all of the objects are made of block colors so it does not
+misidentify textures with multiple colors as edges.
+
+How it works in the shader is it gets the color of the texture at its current position, which it then
+compares with each of the surrounding pixels and adds up the difference.
+```hlsl
+half4 original = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_LinearClamp, uv);
+for (int y = -1; y <= 1; y++)
+{
+    for (int x = -1; x <= 1; x++)
+    {
+        half4 sample = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_LinearClamp, uv + texel * float2(x, y));
+        difference += abs(original.r - sample.r);
+        difference += abs(original.g - sample.g);
+        difference += abs(original.b - sample.b);
+    }
+}
+difference /= 9;
+```
+
+If the difference is above a certain threshold (I found 0.02 to be a good threshold for this project) it
+paints the pixel black instead of the original color of the pixel. With this process I only ran into one
+small issue with incorrect edge detection which was with the different colors in the skybox. To fix it I
+replaced the skybox with a solid color for the background which also helped to fit the general art style
+of the game.
+
 #### Playing a sound when a block lands
 
 To add a bit of feedback when a block lands on the tower I wanted to add a little sound effect when a
@@ -143,7 +178,7 @@ bool cleanLanding = av == Vector3.zero;
 SfxManager.Play(cleanLanding ? Sfx.ImpactLight : Sfx.ImpactHeavy);
 ```
 
-However as the tower naturally sways the blocks need to have some rotational force applied to them so
+However, as the tower naturally sways the blocks need to have some rotational force applied to them so
 that they line up properly. Because of this we adjust the approach to comparing each of the 3 axes of the
 vector to see if they are greater than 1.5. I chose this value as from my testing it was around 1.2 to
 1.4 that was the highest value when blocks would land on flat(ish) towers.
@@ -162,8 +197,20 @@ mAudioSource.PlayOneShot(clip);
 
 ### Evaluation
 
-A critical evaluation of the project and your own work. You will discuss the
-successes of the work and where it can be improved. You will also
-discuss your own performance and lessons learned for any future work.
-(approx. 0.5-1 page)
+Success:
+- Made a nice small game
+- Polished (sound effects, proper art style)
+- Does everything I planned it would do
+
+Improvements:
+- Add more variation to the game loop (further challenges)
+- Score tracking
+- Menus
+
+Performance:
+- Could have pushed myself further (experimented with more features)
+- Should have started work on the project sooner
+
+Learned:
+- First time using custom renderer features
 
