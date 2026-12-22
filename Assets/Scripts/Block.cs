@@ -8,14 +8,13 @@ public class Block : MonoBehaviour
     public Vector3 StartPosition { get; set; }
     public Vector3 EndPosition { get; set; }
 
+    private bool mHasFullySpawned;
     private bool mIsPartOfTower;
     private float mLerp;
 
     internal BlockSpawner mSpawner;
     
-    public bool HasStopped { get; private set; } = false;
-
-    private bool mHasFullySpawned = false;
+    public Vector3? StoppedPosition { get; private set; }
 
     private IEnumerator Start()
     {
@@ -47,7 +46,7 @@ public class Block : MonoBehaviour
         if (!mHasFullySpawned)
             return;
         
-        if (!HasStopped)
+        if (StoppedPosition == null)
         {
             mLerp += Time.deltaTime * mSpawner.CurrentSpeed;
             mLerp %= 2f;
@@ -56,7 +55,7 @@ public class Block : MonoBehaviour
 
             if (Input.GetKeyDown(KeyCode.Space))
             {
-                HasStopped = true;
+                StoppedPosition = transform.position;
                 Body.useGravity = true;
             }
         }
@@ -76,7 +75,7 @@ public class Block : MonoBehaviour
 
     private void OnCollisionEnter(Collision coll)
     {
-        if (mIsPartOfTower || !mHasFullySpawned || !HasStopped)
+        if (mIsPartOfTower || !mHasFullySpawned || StoppedPosition == null)
         {
             return;
         }

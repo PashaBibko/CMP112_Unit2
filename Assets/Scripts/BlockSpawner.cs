@@ -19,6 +19,7 @@ public class BlockSpawner : MonoBehaviour
 
     private IEnumerator Start()
     {
+        Vector3? previousStopPosition = null;
         while (true)
         {
             GameObject go = Instantiate(BlockPrefab, transform);
@@ -26,26 +27,29 @@ public class BlockSpawner : MonoBehaviour
             block.mSpawner = this;
 
             float height = CurrentHightestBlockHeight + InitialHeight + 5.0f;
+            float x = (previousStopPosition ?? Vector3.zero).x;
+            float z = (previousStopPosition ?? Vector3.zero).z;
+            
             switch (Random.Range(0, 4))
             {
                 case 0:
-                    block.StartPosition = new Vector3(-SpawnDistance, height, 0f);
-                    block.EndPosition = new Vector3(SpawnDistance, height, 0f);
+                    block.StartPosition = new Vector3(-SpawnDistance, height, z);
+                    block.EndPosition = new Vector3(SpawnDistance, height, z);
                     break;
                 
                 case 1:
-                    block.StartPosition = new Vector3(SpawnDistance, height, 0f);
-                    block.EndPosition = new Vector3(-SpawnDistance, height, 0f);
+                    block.StartPosition = new Vector3(SpawnDistance, height, z);
+                    block.EndPosition = new Vector3(-SpawnDistance, height, z);
                     break;
                 
                 case 2:
-                    block.StartPosition = new Vector3(0f, height, -SpawnDistance);
-                    block.EndPosition = new Vector3(0f, height, SpawnDistance);
+                    block.StartPosition = new Vector3(x, height, -SpawnDistance);
+                    block.EndPosition = new Vector3(x, height, SpawnDistance);
                     break;
                 
                 case 3:
-                    block.StartPosition = new Vector3(0f, height, SpawnDistance);
-                    block.EndPosition = new Vector3(0f, height, -SpawnDistance);
+                    block.StartPosition = new Vector3(x, height, SpawnDistance);
+                    block.EndPosition = new Vector3(x, height, -SpawnDistance);
                     break;
                 
                 default:
@@ -55,8 +59,9 @@ public class BlockSpawner : MonoBehaviour
             MeshRenderer mr = go.GetComponent<MeshRenderer>();
             mr.sharedMaterial = BlockMaterials[Random.Range(0, BlockMaterials.Length)];
 
-            while (!block.HasStopped)
+            while (block.StoppedPosition == null)
                 yield return null;
+            previousStopPosition = block.StoppedPosition;
 
             yield return new WaitForSeconds(0.4f);
         }
