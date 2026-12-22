@@ -94,7 +94,7 @@ public class Block : MonoBehaviour
         mIsPartOfTower = true;
         
         Vector3 av = Body.angularVelocity;
-        bool cleanLanding = Mathf.Abs(av.x) < 1f && Mathf.Abs(av.y) < 1f && Mathf.Abs(av.z) < 1f;
-        Debug.Log(cleanLanding);
+        bool cleanLanding = Mathf.Abs(av.x) < 1.5f && Mathf.Abs(av.y) < 1.5f && Mathf.Abs(av.z) < 1.5f;
+        SfxManager.Play(cleanLanding ? Sfx.ImpactLight : Sfx.ImpactHeavy);
     }
 }
