@@ -197,20 +197,32 @@ mAudioSource.PlayOneShot(clip);
 
 ### Evaluation
 
-Success:
-- Made a nice small game
-- Polished (sound effects, proper art style)
-- Does everything I planned it would do
+The main success of this project was that I was able to fully complete this small game. Everything that I
+had originally planned to be implemented into the game was accomplished and because of this the final
+product is a relatively polished experience.
 
-Improvements:
-- Add more variation to the game loop (further challenges)
-- Score tracking
-- Menus
+However, there are definitely a couple of areas that I could have expanded further and improved. One of 
+these being that the overall game experience is over quite fast as there is nothing to unlock. I could
+have done this whilst still keeping the overall game loop simple in a variety of ways such as having 
+cosmetic rewards for reaching certain score milestones. There are also ways I could have improved the 
+game loop with more variation whilst still keeping the overall feel of the game such as by introducing 
+different shapes for the player to make their tower out of. An alternative could also be having the 
+blocks of the tower be made of different materials that have various interactions with each other.
+Another improvement I could have made to the game would be to add a score tracking system to the game,
+this could provide a visual indicator as to when they have achieved a new high score. The final major
+improvement I think I could make to the game would be some menus for accessibility. This is because
+currently there is no way to change the volume of the music/sound effects, change the key used to drop
+the blocks or properly exit the game.
 
-Performance:
-- Could have pushed myself further (experimented with more features)
-- Should have started work on the project sooner
+I also feel that my performance whilst working on this project could have been improved. The main area
+which I feel that I could hae done better was starting to work on the project earlier and not leaving
+it to the last minute. Because of this the project does not fully represent my skill and also did not
+end up pushing my skills too much as I spent most of the time trying to meet the criteria and make a
+finished game. It also meant that I was not able to experiment with more intricate features or make a
+more interesting game.
 
-Learned:
-- First time using custom renderer features
-
+Despite the limited time I had left myself to work on this project, I was able to experiment with some
+new features in Unity, the main one being the custom renderer features. This allows custom shaders to be
+run on the screen's texture before it is displayed which in this project I used to color the edges of
+shapes black. I hope to use it in projects in the future as it is a very useful feature and can be used
+for a lot more advanced effects and techniques than what I was able to achieve.
