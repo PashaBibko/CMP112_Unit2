@@ -16,14 +16,13 @@ public class SfxManager : MonoBehaviour
     [SerializeField] private AudioClip[] LightImpactSounds;
     [SerializeField] private AudioClip[] HeavyImpactSounds;
 
-    private AudioSource mSource;
+    [SerializeField] private AudioSource SfxSource;
 
     private void Awake()
     {
         if (sInstance != null)
             Debug.LogError("Multiple SFX managers detected");
 
-        mSource = GetComponent<AudioSource>();
         sInstance = this;
     }
 
@@ -34,11 +33,11 @@ public class SfxManager : MonoBehaviour
         switch (sfx)
         {
             case Sfx.ImpactLight:
-                mSource.PlayOneShot(LightImpactSounds[Random.Range(0, LightImpactSounds.Length)]);
+                SfxSource.PlayOneShot(LightImpactSounds[Random.Range(0, LightImpactSounds.Length)]);
                 break;
             
             case Sfx.ImpactHeavy:
-                mSource.PlayOneShot(HeavyImpactSounds[Random.Range(0, HeavyImpactSounds.Length)]);
+                SfxSource.PlayOneShot(HeavyImpactSounds[Random.Range(0, HeavyImpactSounds.Length)]);
                 break;
             
             default:
