@@ -76,25 +76,25 @@ public class Block : MonoBehaviour
     private void OnCollisionEnter(Collision coll)
     {
         if (mIsPartOfTower || !mHasFullySpawned || StoppedPosition == null)
-        {
             return;
-        }
 
         if (coll.gameObject.TryGetComponent(out Block other))
         {
             if (other.mIsPartOfTower)
-            {
-                mSpawner.mTowerBlocks.Add(this);
-                mIsPartOfTower = true;
-                Debug.Log("Added");
-            }
+                AddToTower();
         }
 
         else if (coll.gameObject.name == "TowerBase")
-        {
-            mSpawner.mTowerBlocks.Add(this);
-            mIsPartOfTower = true;
-            Debug.Log("Added via base");
-        }
+            AddToTower();
+    }
+
+    private void AddToTower()
+    {
+        mSpawner.mTowerBlocks.Add(this);
+        mIsPartOfTower = true;
+        
+        Vector3 av = Body.angularVelocity;
+        bool cleanLanding = Mathf.Abs(av.x) < 1f && Mathf.Abs(av.y) < 1f && Mathf.Abs(av.z) < 1f;
+        Debug.Log(cleanLanding);
     }
 }
