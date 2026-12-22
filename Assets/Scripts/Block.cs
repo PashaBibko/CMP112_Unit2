@@ -43,7 +43,7 @@ public class Block : MonoBehaviour
 
     private void Update()
     {
-        if (!mHasFullySpawned)
+        if (!mHasFullySpawned || mSpawner.IsResetting)
             return;
         
         if (StoppedPosition == null)

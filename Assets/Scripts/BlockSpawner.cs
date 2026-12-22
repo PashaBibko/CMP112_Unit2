@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
@@ -14,12 +15,15 @@ public class BlockSpawner : MonoBehaviour
     [SerializeField] public float SpawnDistance;
 
     public float CurrentHightestBlockHeight { get; private set; }
+    public bool IsResetting { get; private set; } = false;
 
     internal readonly List<Block> mTowerBlocks = new();
+    
+    private Vector3? mPreviousStopPosition;
+    private bool mForceSpawnNewBlock;
 
     private IEnumerator Start()
     {
-        Vector3? previousStopPosition = null;
         while (true)
         {
             GameObject go = Instantiate(BlockPrefab, transform);
@@ -27,8 +31,8 @@ public class BlockSpawner : MonoBehaviour
             block.mSpawner = this;
 
             float height = CurrentHightestBlockHeight + InitialHeight + 5.0f;
-            float x = (previousStopPosition ?? Vector3.zero).x;
-            float z = (previousStopPosition ?? Vector3.zero).z;
+            float x = (mPreviousStopPosition ?? Vector3.zero).x;
+            float z = (mPreviousStopPosition ?? Vector3.zero).z;
             
             switch (Random.Range(0, 4))
             {
@@ -59,9 +63,11 @@ public class BlockSpawner : MonoBehaviour
             MeshRenderer mr = go.GetComponent<MeshRenderer>();
             mr.sharedMaterial = BlockMaterials[Random.Range(0, BlockMaterials.Length)];
 
-            while (block.StoppedPosition == null)
+            while (block.StoppedPosition == null && !mForceSpawnNewBlock)
                 yield return null;
-            previousStopPosition = block.StoppedPosition;
+
+            mPreviousStopPosition = block.StoppedPosition;
+            mForceSpawnNewBlock = false; // Resets if it was turned on
 
             yield return new WaitForSeconds(0.4f);
         }
@@ -76,5 +82,40 @@ public class BlockSpawner : MonoBehaviour
         CurrentHightestBlockHeight = 0f;
         foreach (Block block in mTowerBlocks)
             CurrentHightestBlockHeight = Mathf.Max(CurrentHightestBlockHeight, block.transform.position.y);
+    }
+
+    public void ResetGame()
+    {
+        if (IsResetting)
+            return;
+
+        StartCoroutine(ResetGameRoutine());
+    }
+
+    private IEnumerator ResetGameRoutine()
+    {
+        IsResetting = true;
+        yield return new WaitForSeconds(1.0f);
+
+        List<Transform> children = transform.Cast<Transform>().ToList();
+
+        float lerp = 1f;
+        while (!Mathf.Approximately(lerp, 0f))
+        {
+            lerp = Mathf.Clamp01(lerp - Time.deltaTime);
+            foreach (Transform child in children)
+                child.localScale = new Vector3(lerp * 5f, 1f, lerp * 5f);
+            
+            yield return null;
+        }
+        
+        foreach (Transform child in children)
+            Destroy(child.gameObject);
+        
+        mPreviousStopPosition = null;
+        mForceSpawnNewBlock = true;
+        mTowerBlocks.Clear();
+        
+        IsResetting = false;
     }
 }

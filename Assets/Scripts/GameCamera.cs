@@ -12,6 +12,10 @@ public class GameCamera : MonoBehaviour
     {
         Vector3 targetPosition = BasePosition + Vector3.up * (Spawner.CurrentHightestBlockHeight + 5f);
         targetPosition.y = Mathf.Max(MinHeight, targetPosition.y);
+        
+        if (Spawner.IsResetting)
+            targetPosition.y = MinHeight;
+        
         return targetPosition;
     }
 
