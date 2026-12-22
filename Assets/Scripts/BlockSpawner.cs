@@ -15,10 +15,11 @@ public class BlockSpawner : MonoBehaviour
     [SerializeField] public float SpawnDistance;
 
     public float CurrentHightestBlockHeight { get; private set; }
-    public bool IsResetting { get; private set; } = false;
+    public bool IsResetting { get; private set; }
 
     internal readonly List<Block> mTowerBlocks = new();
     
+    private int mPreviousMaterialIndex = -1;
     private Vector3? mPreviousStopPosition;
     private bool mForceSpawnNewBlock;
 
@@ -61,7 +62,13 @@ public class BlockSpawner : MonoBehaviour
             }
 
             MeshRenderer mr = go.GetComponent<MeshRenderer>();
-            mr.sharedMaterial = BlockMaterials[Random.Range(0, BlockMaterials.Length)];
+
+            int matIndex;
+            do {
+                matIndex = Random.Range(0, BlockMaterials.Length);
+            } while (matIndex == mPreviousMaterialIndex);
+            mr.sharedMaterial = BlockMaterials[matIndex];
+            mPreviousMaterialIndex = matIndex;
 
             while (block.StoppedPosition == null && !mForceSpawnNewBlock)
                 yield return null;
@@ -102,9 +109,9 @@ public class BlockSpawner : MonoBehaviour
         float lerp = 1f;
         while (!Mathf.Approximately(lerp, 0f))
         {
-            lerp = Mathf.Clamp01(lerp - Time.deltaTime);
+            lerp = Mathf.Clamp01(lerp - Time.deltaTime / 2f);
             foreach (Transform child in children)
-                child.localScale = new Vector3(lerp * 5f, 1f, lerp * 5f);
+                child.localScale = new Vector3(lerp * 5f, lerp, lerp * 5f);
             
             yield return null;
         }
