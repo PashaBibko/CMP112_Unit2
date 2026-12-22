@@ -226,3 +226,8 @@ new features in Unity, the main one being the custom renderer features. This all
 run on the screen's texture before it is displayed which in this project I used to color the edges of
 shapes black. I hope to use it in projects in the future as it is a very useful feature and can be used
 for a lot more advanced effects and techniques than what I was able to achieve.
+
+### External Assets Used
+
+- Impact Sounds from [kenny.nl](https://kenney.nl/assets/impact-sounds)
+- Dobranoc background music by OceanKing from [pixabay.com](https://pixabay.com/music/modern-classical-dobranoc-219730/)
